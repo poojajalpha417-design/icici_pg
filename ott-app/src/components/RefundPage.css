@@ -1,0 +1,174 @@
+.refund-page {
+  min-height: 100vh;
+  background: #0a0a14;
+  padding: 100px 24px 60px;
+}
+
+.refund-container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.refund-heading {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.refund-updated {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 28px;
+  letter-spacing: 0.3px;
+}
+
+.refund-intro {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.refund-intro strong {
+  color: #fff;
+}
+
+.refund-section {
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.refund-section:last-of-type {
+  border-bottom: none;
+}
+
+.refund-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+  padding-left: 14px;
+  position: relative;
+}
+
+.refund-section h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 18px;
+  background: #e50914;
+  border-radius: 2px;
+}
+
+.refund-section p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.refund-section p:last-child {
+  margin-bottom: 0;
+}
+
+.refund-section strong {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.refund-section a {
+  color: #e50914;
+  text-decoration: none;
+}
+
+.refund-section a:hover {
+  text-decoration: underline;
+}
+
+/* ── Scenario cards ── */
+.refund-scenario {
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  border-left: 4px solid transparent;
+}
+
+.refund-scenario:last-child {
+  margin-bottom: 0;
+}
+
+.refund-scenario h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.refund-scenario p {
+  margin-bottom: 0;
+}
+
+.refund-scenario--granted {
+  background: rgba(34, 197, 94, 0.07);
+  border-left-color: #22c55e;
+}
+
+.refund-scenario--granted h3 {
+  color: #86efac;
+}
+
+.refund-scenario--denied {
+  background: rgba(229, 9, 20, 0.07);
+  border-left-color: #e50914;
+}
+
+.refund-scenario--denied h3 {
+  color: #fca5a5;
+}
+
+/* ── Back button ── */
+.refund-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 36px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  font-family: inherit;
+}
+
+.refund-back:hover {
+  background: #e50914;
+  color: #fff;
+  border-color: #e50914;
+  transform: translateX(-3px);
+}
+
+.refund-back--bottom {
+  margin-top: 40px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .refund-page {
+    padding: 88px 16px 48px;
+  }
+
+  .refund-scenario {
+    padding: 14px 16px;
+  }
+}

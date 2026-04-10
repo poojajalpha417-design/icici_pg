@@ -1,0 +1,178 @@
+.about-page {
+  min-height: 100vh;
+  background: #0a0a14;
+  padding: 100px 24px 60px;
+}
+
+.about-container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* ── Heading ── */
+.about-heading {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.about-tagline {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-tagline strong {
+  color: #e50914;
+}
+
+/* ── Body paragraphs ── */
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-body > p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.9;
+}
+
+.about-body strong {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Mission block ── */
+.about-mission {
+  background: rgba(229, 9, 20, 0.07);
+  border-left: 4px solid #e50914;
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 8px 0;
+}
+
+.about-mission h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.about-mission p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.8;
+  font-style: italic;
+  margin: 0;
+}
+
+/* ── Feature cards ── */
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 8px 0;
+}
+
+.about-feature-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.about-feature-card:hover {
+  background: rgba(229, 9, 20, 0.08);
+  border-color: rgba(229, 9, 20, 0.3);
+  transform: translateY(-3px);
+}
+
+.about-feature-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.about-feature-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.about-feature-card p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── CTA line ── */
+.about-cta {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.8;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-cta strong {
+  color: #e50914;
+}
+
+/* ── Back button ── */
+.about-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 36px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  font-family: inherit;
+}
+
+.about-back:hover {
+  background: #e50914;
+  color: #fff;
+  border-color: #e50914;
+  transform: translateX(-3px);
+}
+
+.about-back--bottom {
+  margin-top: 40px;
+  margin-bottom: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .about-page {
+    padding: 88px 16px 48px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-tagline {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,76 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: eyoga-payment
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/eyoga_db?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true
+    username: root
+    # ── CHANGE THIS to your actual MySQL root password ──
+    password: 24681357
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      # Use 'none' — schema is created manually via sql/schema.sql
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+# ── eYoga ICICI Integration Config ───────────────────────────
+eyoga:
+  portal-id: 1
+
+  icici:
+    base-url: https://apibankingone.icici.bank.in
+    mandate-qr-path: /api/MerchantAPI/UPI2/v1/MandateQR
+    transaction-status-path: /api/MerchantAPI/UPI2/v1/TransactionStatus
+    transaction-status-criteria-path: /api/MerchantAPI/UPI2/v1/TransactionStatusByCriteria
+    mandate-notification-path: /api/MerchantAPI/UPI2/v1/MandateNotification
+    execute-mandate-path: /api/MerchantAPI/UPI2/v1/ExecuteMandate
+    revoke-mandate-path: /api/MerchantAPI/UPI2/v1/CreateMandate
+    merchant-id: 9498418
+    sub-merchant-id: 9498418
+    terminal-id: 5815
+    merchant-name: eYoga
+    sub-merchant-name: eYoga
+    vpa: ALPHA480@icici
+    api-key: jY0RGfaysDCpR66K21AGusSGgAmDLMgF
+    # client-secret: not required for UAT — only needed for Production
+    # Leave blank or omit for UAT
+    # client-secret:
+    callback-url: https://ez.eyoga.live/api/payment/icici/callback
+    status-poll-enabled: true
+    embed-iv-in-encrypted-data: false
+    connect-timeout-ms: 10000
+    read-timeout-ms: 30000
+
+  cors:
+    allowed-origins-str: http://localhost:5173,http://localhost:5174,http://localhost:3000,https://ez.eyoga.live
+
+logging:
+  level:
+    com.eyoga: DEBUG
+    org.springframework.web: INFO
+    org.springframework.web.client.RestTemplate: DEBUG
+    org.apache.http: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

@@ -1,0 +1,204 @@
+.terms-page {
+  min-height: 100vh;
+  background: #0a0a14;
+  padding: 100px 24px 60px;
+}
+
+.terms-container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.terms-heading {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.terms-updated {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 28px;
+  letter-spacing: 0.3px;
+}
+
+.terms-intro {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terms-intro strong {
+  color: #fff;
+}
+
+.terms-section {
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terms-section:last-of-type {
+  border-bottom: none;
+}
+
+.terms-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 14px;
+  padding-left: 14px;
+  position: relative;
+}
+
+.terms-section h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 18px;
+  background: #e50914;
+  border-radius: 2px;
+}
+
+.terms-section p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.terms-section p:last-child {
+  margin-bottom: 0;
+}
+
+.terms-section strong {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.terms-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.terms-section ul li {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.7;
+  padding-left: 20px;
+  position: relative;
+}
+
+.terms-section ul li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: #e50914;
+  font-weight: 700;
+}
+
+/* ── Back button ── */
+.terms-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 36px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  font-family: inherit;
+}
+
+.terms-back:hover {
+  background: #e50914;
+  color: #fff;
+  border-color: #e50914;
+  transform: translateX(-3px);
+}
+
+.terms-back--bottom {
+  margin-top: 40px;
+  margin-bottom: 0;
+}
+
+/* ── Nested lettered / roman lists ── */
+.terms-alpha-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.terms-alpha-list > li {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.8;
+  padding-left: 0;
+}
+
+.terms-alpha-list > li::before {
+  display: none;
+}
+
+.terms-alpha-list strong,
+.terms-roman-list strong {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.terms-roman-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.terms-roman-list li {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+  padding-left: 0;
+}
+
+.terms-roman-list li::before {
+  display: none;
+}
+
+/* ── Links inside terms ── */
+.terms-intro a,
+.terms-section a {
+  color: #e50914;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.terms-intro a:hover,
+.terms-section a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .terms-page {
+    padding: 88px 16px 48px;
+  }
+}

@@ -1,0 +1,274 @@
+/* ── Section wrapper ── */
+.ls-section {
+  padding: 48px 0 28px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ── Header row ── */
+.ls-header {
+  padding: 0 48px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+/* ── Shared section title ── */
+.section-title {
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b6b 0%, #e50914 40%, #ff9a3c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  padding-left: 0;
+}
+
+.section-title::before {
+  display: none;
+}
+
+.section-see-all {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+
+.section-see-all:hover {
+  color: #e50914;
+}
+
+/* ── Wrapper holds arrows + track together ── */
+.ls-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Side arrow buttons ── */
+.ls-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(10, 10, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.2s, opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.ls-arrow--left  { left: 8px; }
+.ls-arrow--right { right: 8px; }
+
+.ls-arrow:hover {
+  background: #e50914;
+  border-color: #e50914;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.ls-arrow--hidden {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* ── Scrollable track ── */
+.ls-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 56px 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100%;
+}
+
+.ls-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Card ── */
+.ls-card {
+  flex: 0 0 calc((100% - 56px * 2 - 12px * 4) / 5);
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1a1a2e;
+  scroll-snap-align: start;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ls-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* ── Overlay & play button ── */
+.ls-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 10px;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ls-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-play {
+  background: rgba(229, 9, 20, 0.95);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: scale(0.7);
+  transition: transform 0.3s;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.ls-play svg {
+  width: 20px;
+  height: 20px;
+  margin-left: 3px;
+}
+
+/* ── Hover — desktop only ── */
+@media (hover: hover) {
+  .ls-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8);
+    z-index: 2;
+  }
+  .ls-card:hover img {
+    transform: scale(1.08);
+  }
+  .ls-card:hover .ls-overlay {
+    opacity: 1;
+  }
+  .ls-card:hover .ls-play {
+    transform: scale(1);
+  }
+}
+
+/* ── Tablet: ~3 cards ── */
+@media (max-width: 1024px) {
+  .ls-header {
+    padding: 0 24px;
+  }
+
+  .ls-track {
+    padding: 6px 48px 16px;
+  }
+
+  .ls-card {
+    flex: 0 0 calc((100% - 48px * 2 - 12px * 2) / 3);
+  }
+
+  .ls-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 26px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .ls-section {
+    padding: 32px 0 20px;
+  }
+
+  .ls-header {
+    padding: 0 16px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+
+  .ls-track {
+    padding: 4px 44px 12px;
+    gap: 10px;
+  }
+
+  .ls-card {
+    flex: 0 0 calc(100% - 44px * 2 - 10px);
+    border-radius: 8px;
+  }
+
+  .ls-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+  }
+
+  .ls-arrow--left  { left: 4px; }
+  .ls-arrow--right { right: 4px; }
+
+  .ls-play {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ls-play svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ls-card {
+    flex: 0 0 calc(100% - 44px * 2 - 6px);
+  }
+}
